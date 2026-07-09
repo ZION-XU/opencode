@@ -28,6 +28,36 @@ export type UpdaterAPI = {
   install: () => Promise<void>
 }
 
+export type ZwcadVersion = "2024" | "2025" | "2026"
+export type ZwcadProjectKind = "lisp" | "dotnet"
+export type ZwcadAPI = {
+  detect: () => Promise<unknown>
+  createProject: (options: {
+    name: string
+    kind: ZwcadProjectKind
+    version: ZwcadVersion
+    outDir: string
+    commandName?: string
+    description?: string
+    namespace?: string
+  }) => Promise<unknown>
+  createLoadPlan: (options: {
+    projectDir: string
+    kind: ZwcadProjectKind
+    version: ZwcadVersion
+    commandName?: string
+    cadExe?: string
+  }) => Promise<unknown>
+  launchTest: (options: {
+    projectDir: string
+    kind: ZwcadProjectKind
+    version: ZwcadVersion
+    commandName?: string
+    cadExe: string
+  }) => Promise<unknown>
+  createPackage: (projectDir: string, outDir?: string) => Promise<unknown>
+}
+
 export type LinuxDisplayBackend = "wayland" | "auto"
 export type TitlebarTheme = {
   mode: "light" | "dark"
@@ -44,6 +74,7 @@ export type ElectronAPI = {
   killSidecar: () => Promise<void>
   installCli: () => Promise<string>
   awaitInitialization: () => Promise<ServerReadyData>
+  zwcad: ZwcadAPI
   wslServers: WslServersAPI
   updater: UpdaterAPI
   consumeInitialDeepLinks: () => Promise<string[]>

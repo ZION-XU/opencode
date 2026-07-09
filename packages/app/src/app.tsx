@@ -54,6 +54,7 @@ import { useCheckServerHealth } from "./utils/server-health"
 const HomeRoute = lazy(() => import("@/pages/home"))
 const Session = lazy(() => import("@/pages/session"))
 const NewSession = lazy(() => import("@/pages/new-session"))
+const ZwcadRoute = lazy(() => import("@/pages/zwcad"))
 
 const SessionRoute = Object.assign(
   () => {
@@ -173,6 +174,35 @@ declare global {
     api?: {
       setTitlebar?: (theme: { mode: "light" | "dark" }) => Promise<void>
       exportDebugLogs?: () => Promise<string>
+      openDirectoryPicker?: (opts?: { title?: string; defaultPath?: string }) => Promise<string | string[] | null>
+      openPath?: (path: string, app?: string) => Promise<void>
+      zwcad?: {
+        detect: () => Promise<unknown>
+        createProject: (options: {
+          name: string
+          kind: "lisp" | "dotnet"
+          version: "2024" | "2025" | "2026"
+          outDir: string
+          commandName?: string
+          description?: string
+          namespace?: string
+        }) => Promise<unknown>
+        createLoadPlan: (options: {
+          projectDir: string
+          kind: "lisp" | "dotnet"
+          version: "2024" | "2025" | "2026"
+          commandName?: string
+          cadExe?: string
+        }) => Promise<unknown>
+        launchTest: (options: {
+          projectDir: string
+          kind: "lisp" | "dotnet"
+          version: "2024" | "2025" | "2026"
+          commandName?: string
+          cadExe: string
+        }) => Promise<unknown>
+        createPackage: (projectDir: string, outDir?: string) => Promise<unknown>
+      }
     }
   }
 }
@@ -450,6 +480,7 @@ export function AppInterface(props: {
           >
             <Route component={SelectedServerLayout}>
               <Route path="/" component={HomeRoute} />
+              <Route path="/zwcad" component={ZwcadRoute} />
               <Route path="/:dir" component={DirectoryLayout}>
                 <Route path="/" component={() => <Navigate href="session" />} />
                 <Route path="/session/:id?" component={SessionRoute} />

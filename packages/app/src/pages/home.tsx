@@ -360,6 +360,7 @@ function HomeDesign() {
           clearNotifications={clearNotifications}
           unseenCount={unseenCount}
           openSettings={openSettings}
+          openZwcad={() => navigate("/zwcad")}
           openHelp={() => platform.openLink("https://opencode.ai/desktop-feedback")}
           language={language}
         />
@@ -446,6 +447,7 @@ function HomeProjectColumn(props: {
   clearNotifications: (server: ServerConnection.Any, project: LocalProject) => void
   unseenCount: (server: ServerConnection.Any, project: LocalProject) => number
   openSettings: () => void
+  openZwcad: () => void
   openHelp: () => void
   language: ReturnType<typeof useLanguage>
 }) {
@@ -500,6 +502,16 @@ function HomeProjectColumn(props: {
         </For>
       </Show>
       <div class="mt-4 flex min-w-0 flex-col gap-1">
+        <button
+          type="button"
+          class={`${HOME_PROJECT_NAV_ROW} text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted`}
+          onClick={props.openZwcad}
+        >
+          <span class="flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-v2-background-bg-layer-03 text-[9px] leading-none text-v2-text-text-base [font-weight:650]">
+            ZW
+          </span>
+          <span class={HOME_PROJECT_NAV_LABEL}>ZWCAD DevKit</span>
+        </button>
         <button
           type="button"
           class={`${HOME_PROJECT_NAV_ROW} text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted`}

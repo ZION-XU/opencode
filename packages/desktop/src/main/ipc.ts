@@ -4,6 +4,7 @@ import { basename } from "node:path"
 import { app, BrowserWindow, Notification, clipboard, dialog, ipcMain, shell } from "electron"
 import type { IpcMainEvent, IpcMainInvokeEvent } from "electron"
 import type { DesktopMenuAction } from "@opencode-ai/app/desktop-menu"
+import { createLoadPlan, createPackage, createProject, detectEnvironment, launchTest } from "@zwsoft/zwcad-devkit"
 
 import type { FatalRendererError, ServerReadyData, TitlebarTheme } from "../preload/types"
 import { runDesktopMenuAction } from "./desktop-menu-actions"
@@ -45,6 +46,20 @@ export function registerIpcHandlers(deps: Deps) {
 
   ipcMain.handle("kill-sidecar", () => deps.killSidecar())
   ipcMain.handle("await-initialization", () => deps.awaitInitialization())
+  ipcMain.handle("zwcad-detect", () => detectEnvironment())
+  ipcMain.handle("zwcad-create-project", (_event: IpcMainInvokeEvent, options: Parameters<typeof createProject>[0]) =>
+    createProject(options),
+  )
+  ipcMain.handle(
+    "zwcad-create-load-plan",
+    (_event: IpcMainInvokeEvent, options: Parameters<typeof createLoadPlan>[0]) => createLoadPlan(options),
+  )
+  ipcMain.handle("zwcad-launch-test", (_event: IpcMainInvokeEvent, options: Parameters<typeof launchTest>[0]) =>
+    launchTest(options),
+  )
+  ipcMain.handle("zwcad-create-package", (_event: IpcMainInvokeEvent, projectDir: string, outDir?: string) =>
+    createPackage(projectDir, outDir),
+  )
   ipcMain.handle("consume-initial-deep-links", () => deps.consumeInitialDeepLinks())
   ipcMain.handle("get-default-server-url", () => deps.getDefaultServerUrl())
   ipcMain.handle("set-default-server-url", (_event: IpcMainInvokeEvent, url: string | null) =>

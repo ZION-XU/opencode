@@ -28,6 +28,8 @@ export const SidebarContent = (props: {
   settingsLabel: Accessor<string>
   settingsKeybind: Accessor<string | undefined>
   onOpenSettings: () => void
+  zwcadLabel: Accessor<string>
+  onOpenZwcad: () => void
   helpLabel: Accessor<string>
   onOpenHelp: () => void
   renderPanel: () => JSX.Element
@@ -90,6 +92,16 @@ export const SidebarContent = (props: {
           </DragDropProvider>
         </div>
         <div class="shrink-0 w-full pt-3 pb-6 flex flex-col items-center gap-2">
+          <Tooltip placement={placement()} value={props.zwcadLabel()}>
+            <button
+              type="button"
+              class="size-10 rounded-md border-0 bg-transparent text-12-medium text-text-base hover:bg-surface-raised-base-hover hover:text-text-strong focus-visible:outline-none focus-visible:bg-surface-raised-base-hover"
+              onClick={props.onOpenZwcad}
+              aria-label={props.zwcadLabel()}
+            >
+              ZW
+            </button>
+          </Tooltip>
           <TooltipKeybind placement={placement()} title={props.settingsLabel()} keybind={props.settingsKeybind() ?? ""}>
             <IconButton
               icon="settings-gear"

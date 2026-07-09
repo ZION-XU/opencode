@@ -14,6 +14,13 @@ const api: ElectronAPI = {
   killSidecar: () => ipcRenderer.invoke("kill-sidecar"),
   installCli: () => ipcRenderer.invoke("install-cli"),
   awaitInitialization: () => ipcRenderer.invoke("await-initialization"),
+  zwcad: {
+    detect: () => ipcRenderer.invoke("zwcad-detect"),
+    createProject: (options) => ipcRenderer.invoke("zwcad-create-project", options),
+    createLoadPlan: (options) => ipcRenderer.invoke("zwcad-create-load-plan", options),
+    launchTest: (options) => ipcRenderer.invoke("zwcad-launch-test", options),
+    createPackage: (projectDir, outDir) => ipcRenderer.invoke("zwcad-create-package", projectDir, outDir),
+  },
   wslServers: {
     getState: () => ipcRenderer.invoke("wsl-servers-get-state"),
     subscribe: (cb) => {

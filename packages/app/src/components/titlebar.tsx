@@ -325,6 +325,7 @@ export function Titlebar(props: { update?: TitlebarUpdate }) {
 
             const openNewTab = () => navigate(newSessionHref())
             const toggleHome = () => tabs.toggleHome({ home: layout.route().type === "home", current: currentTab() })
+            const openZwcad = () => navigate("/zwcad")
 
             command.register("titlebar-home", () => [
               {
@@ -452,6 +453,16 @@ export function Titlebar(props: { update?: TitlebarUpdate }) {
                     aria-label={language.t("home.title")}
                     aria-pressed={layout.route().type === "home"}
                   />
+                </TooltipV2>
+                <TooltipV2 placement="bottom" value="ZWCAD DevKit" class="shrink-0">
+                  <button
+                    type="button"
+                    class="flex h-7 w-9 shrink-0 items-center justify-center rounded-[6px] border-0 bg-transparent text-[11px] text-v2-text-text-muted [font-weight:650] hover:bg-v2-background-bg-layer-02 hover:text-v2-text-text-base focus-visible:bg-v2-background-bg-layer-02 focus-visible:text-v2-text-text-base focus-visible:outline-none"
+                    onClick={openZwcad}
+                    aria-label="ZWCAD DevKit"
+                  >
+                    ZW
+                  </button>
                 </TooltipV2>
 
                 <div data-slot="titlebar-tabs" class="relative min-w-0">
